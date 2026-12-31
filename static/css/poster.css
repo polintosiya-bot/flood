@@ -1,0 +1,67 @@
+/* === Постерное оформление: модель-силуэт, красный круг, крупный текст === */
+:root{--display:'Oswald','Arial Narrow',sans-serif}
+.screen .content-screen,.screen .concept-index-screen,.screen .rules-screen{display:grid;grid-template-columns:minmax(300px,38%) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,3.5vw,56px)}
+.poster{position:relative;min-height:0;height:100%;overflow:hidden;isolation:isolate;border-right:1px solid var(--line)}
+.poster__disc{position:absolute;z-index:-2;width:min(88%,58vh);aspect-ratio:1;border-radius:50%;background:var(--red);right:2%;top:5%}
+.poster__model{position:absolute;z-index:-1;right:0;top:2%;width:88%;height:92%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 20px #000b)}
+.poster--bust .poster__model{width:100%;height:66%;top:6%;object-position:50% 50%}
+.poster:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:48%;background:linear-gradient(transparent,#08070899 35%,#080708 92%)}
+.poster__vertical{position:absolute;left:0;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font:600 clamp(28px,3.4vw,48px)/1 var(--display);color:var(--paper);border-left:3px solid var(--red);padding:0 4px}
+.poster__text{position:absolute;left:2px;right:14px;bottom:6px}
+.poster__text strong{display:block;font:700 clamp(36px,min(5vw,8.5vh),82px)/1.08 var(--display);text-transform:uppercase;color:#f4ede8;text-shadow:0 3px 18px #000c}
+.poster__text span{display:block}
+.poster__text span:last-child{color:var(--red-hot)}
+.poster__text p{margin:10px 0 0;max-width:320px;padding-top:10px;border-top:1px solid var(--line);font:13px/1.5 var(--sans);color:var(--paper-dim)}
+.screen .page-heading h2{font:600 clamp(32px,4.2vw,60px)/1.1 var(--display);letter-spacing:0;text-transform:uppercase}
+.screen .page-heading h2 em{font-style:normal}
+.screen .text-vessel{background:#0c0a0be0;border:0;border-top:3px solid var(--red);box-shadow:none}
+.screen .text-vessel:before{display:none}
+.screen .text-vessel p{font-size:15px;line-height:1.75;max-width:72ch}
+.screen .text-vessel h3{font:600 26px/1.2 var(--display);text-transform:uppercase}
+.screen .concept-door{background:#100c0ee6;color:var(--paper);border:0;border-top:3px solid var(--red)}
+.screen .concept-door strong{font:600 clamp(26px,3vw,44px)/1.1 var(--display);letter-spacing:0}
+.screen .concept-door__desc,.screen .concept-door__no{color:var(--paper-dim)}
+.screen .concept-door b{color:var(--red-hot)}
+.screen .door-watermark{color:#a51d2726}
+.screen .rule-entry summary,.screen .role-card h3,.photo-card__caption strong{font-family:var(--display);letter-spacing:.01em}
+.screen .roles-screen .role-gallery{grid-template-columns:repeat(2,minmax(0,1fr));flex:1}
+.screen .roles-screen .page-heading--roles p{display:none}
+
+/* === Телефон и планшет: всё листается пальцем, без тяжёлых эффектов === */
+@media (max-width:900px),(max-height:500px){
+ .grain,.snowfield,.atmosphere__glow,.ghost-film,.fog-pass,.light-orb,.light-leak,.photo-space-vignette,.runner-layer{display:none!important}
+ .topbar,.slide-controls{backdrop-filter:none;background:#080708}
+ .stage .screen{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;transform:none;filter:none;transition:opacity .25s,visibility .25s;padding:14px 14px 28px}
+ .stage .screen .screen-inner{display:flex;flex-direction:column;height:auto;min-height:0;overflow:visible;gap:16px}
+ .screen .content-column,.screen .rules-content-column,.screen .concept-index-content{flex:none;min-width:0;width:100%}
+ .screen .text-vessel,.screen .rules-scroll,.screen .roles-screen .role-gallery{flex:none;overflow:visible;height:auto;max-height:none}
+ .screen .text-vessel{padding:16px 4px}
+ .poster{flex:none;width:100%;height:400px;border-right:0;border-bottom:1px solid var(--line)}
+ .poster__disc{width:min(72vw,300px);right:-6%;top:12px}
+ .poster__model{width:78%;height:96%;top:1%;right:-4%}
+ .poster--bust .poster__model{width:96%;height:62%;top:4%;right:0}
+ .poster__vertical{font-size:28px}
+ .poster__text strong{font-size:clamp(32px,10vw,52px)}
+ .poster__text p{font-size:12px;max-width:250px}
+ .screen .page-heading{flex-wrap:wrap}
+ .screen .page-heading h2{font-size:clamp(30px,9vw,46px);overflow-wrap:anywhere}
+ .screen .heading-side-note{display:none}
+ .screen .roles-screen .role-gallery,.screen .rules-accordion,.screen .concept-door-grid{grid-template-columns:1fr}
+ .hang-field--phone{height:170px;bottom:auto}
+ .home-photo-space.hang-on{padding-top:174px}
+ .hang--phone{opacity:1;animation:phone-sway 5s ease-in-out infinite alternate;transform-origin:50% calc(var(--t)*-1)}
+ .hang--phone .hang__card{padding:4px 4px 12px;box-shadow:0 8px 14px #0009}
+}
+@media (max-height:500px) and (min-width:600px){.poster{height:320px}}
+@keyframes phone-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.hang--phone{animation:none}}
+.poster--bust .poster__model{-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%);object-fit:contain}
+@media (max-width:900px),(max-height:500px){.control-arrow{font-size:18px;min-width:40px;min-height:40px}}
+
+/* Бактериофаг: он сам красный, поэтому вместо сплошного круга тёмный с кольцом */
+.poster--phage .poster__disc{background:radial-gradient(circle,#e9e2dc30,#a51d2722 55%,transparent 70%);border:3px solid var(--red)}
+.poster--phage .poster__model{width:92%;height:51%;top:2%;right:2%;object-position:50% 50%;filter:drop-shadow(0 0 14px #ffb08a55) drop-shadow(0 18px 20px #000b)}
+@media (max-width:900px),(max-height:500px){.poster--phage .poster__model{width:86%;height:55%;top:2%;right:0}}
+.poster--phage .poster__disc{width:min(80%,46vh);top:3%;right:8%}
+.poster--phage .poster__text strong{font-size:clamp(32px,min(4.2vw,7vh),68px)}
+@media (max-width:900px),(max-height:500px){.poster--phage .poster__disc{width:min(62vw,240px);top:4px;right:6%}.poster--phage .poster__text strong{font-size:clamp(30px,8.5vw,48px)}}

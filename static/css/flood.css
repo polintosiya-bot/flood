@@ -1,0 +1,22 @@
+/* Только подгонка под тексты флуда: все цвета, шрифты и блоки из стилей ролевой */
+.screen-home .flood-title{font-size:clamp(30px,4.4vw,62px);line-height:1.05;letter-spacing:-.02em;max-width:none}
+.screen-home .flood-kicker{display:block;line-height:1.6;margin-bottom:8px}
+.screen .rules-scroll{padding-right:8px}
+.screen .rules-scroll .text-vessel{height:auto;max-height:none;overflow:visible;flex:none;margin-bottom:22px;padding-left:22px;padding-right:22px}
+.screen .flood-accordion{grid-template-columns:1fr}
+.screen .text-vessel li,.screen .rule-entry__body li,.screen .rule-entry__body p{font-size:14px;line-height:1.75;margin-bottom:8px}
+.screen .text-vessel li::marker,.screen .rule-entry__body li::marker{color:var(--red-hot)}
+.screen .text-vessel ul,.screen .text-vessel ol,.screen .rule-entry__body ol{padding-left:20px}
+.flood-sub{margin:4px 0 14px;font:600 26px/1.2 var(--display);text-transform:uppercase}
+.accent-line{height:1px;background:var(--line);margin:14px 0}
+.flood-week{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.flood-week .subheading{font:600 21px/1.2 var(--display);text-transform:uppercase;color:var(--red-hot);margin-bottom:8px}
+.flood-quote{margin:22px 0;padding:18px 22px;background:var(--paper);color:#171315;border-left:6px solid var(--red);font:italic 600 19px/1.45 'Playfair Display',Georgia,serif}
+.flood-quote p{margin:0}
+.photo-card{width:100%}
+@media (max-width:900px),(max-height:500px){.screen-home .flood-title{font-size:clamp(28px,8.4vw,44px);overflow-wrap:anywhere}.screen .rules-scroll{padding-right:0}.screen .rules-scroll .text-vessel{padding-left:4px;padding-right:4px}}
+.screen-home .home-logo-fallback h1.flood-title{font-size:clamp(30px,min(3.8vw,6.5vh),58px)!important;line-height:1.1!important;letter-spacing:0!important}
+.slide-pagination{grid-template-columns:repeat(4,1fr)!important}
+.screen .poster__text strong{font-size:clamp(30px,min(3.5vw,6.5vh),58px)}
+.screen-home .photo-card__caption strong{font-size:clamp(16px,1.6vw,23px);line-height:1.15;overflow-wrap:anywhere}
+@media (max-width:900px),(max-height:500px){.screen-home .home-logo-fallback h1.flood-title{font-size:clamp(26px,7.6vw,40px)!important}.screen .poster__text strong{font-size:clamp(30px,9vw,46px)}.screen-home .photo-card__caption strong{font-size:19px}}
